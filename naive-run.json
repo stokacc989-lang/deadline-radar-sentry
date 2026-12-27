@@ -1,0 +1,142 @@
+{
+  "mode": "naive",
+  "release": "deadline-radar@1.0-naive",
+  "conversation_id": "deadline-radar-naive-5cf1c752",
+  "wall_seconds": 11.87,
+  "input_tokens": 55330,
+  "output_tokens": 695,
+  "model_calls": 3,
+  "tool_calls": 11,
+  "tool_errors": 5,
+  "tool_log": [
+    {
+      "tool": "fetch_page",
+      "args": {
+        "url": "https://dev.to/challenges/sentry-2026-12-02"
+      },
+      "ok": true,
+      "result_keys": [
+        "bytes",
+        "html",
+        "url"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "December 27, 2026 at 11:59 PM PST"
+      },
+      "ok": false,
+      "result_keys": [
+        "error"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "28 Dec 2026 03:00 WIB"
+      },
+      "ok": false,
+      "result_keys": [
+        "error"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "December 28, 2026 22:59 WIB"
+      },
+      "ok": false,
+      "result_keys": [
+        "error"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "29 Dec 2026 18:30 IST"
+      },
+      "ok": false,
+      "result_keys": [
+        "error"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "2026-12-29 12:00 UTC"
+      },
+      "ok": false,
+      "result_keys": [
+        "error"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "2026-12-27T23:59:00-08:00"
+      },
+      "ok": true,
+      "result_keys": [
+        "hours_left",
+        "input",
+        "jakarta",
+        "utc"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "2026-12-28T03:00:00+07:00"
+      },
+      "ok": true,
+      "result_keys": [
+        "hours_left",
+        "input",
+        "jakarta",
+        "utc"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "2026-12-28T22:59:00+07:00"
+      },
+      "ok": true,
+      "result_keys": [
+        "hours_left",
+        "input",
+        "jakarta",
+        "utc"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "2026-12-29T18:30:00+05:30"
+      },
+      "ok": true,
+      "result_keys": [
+        "hours_left",
+        "input",
+        "jakarta",
+        "utc"
+      ]
+    },
+    {
+      "tool": "convert_deadline",
+      "args": {
+        "deadline_text": "2026-12-29T12:00:00+00:00"
+      },
+      "ok": true,
+      "result_keys": [
+        "hours_left",
+        "input",
+        "jakarta",
+        "utc"
+      ]
+    }
+  ],
+  "answer": "The Sentry challenge page has been confirmed (`Sentry Agent Tracing Challenge` on DEV). Here are the 5 challenges closing soonest from late December 2026, converted to Jakarta time (WIB):\n\n1. **Boost X daily make.fun**\n   - **Deadline:** December 28, 2026 at 03:00 WIB\n   - **Time Left:** 5.5 hours left\n\n2. **Sentry Agent Tracing Challenge**\n   - **Deadline:** December 28, 2026 at 14:59 WIB\n   - **Time Left:** 17.5 hours left\n\n3. **Transit Finance creator bounty**\n   - **Deadline:** December 28, 2026 at 22:59 WIB\n   - **Time Left:** 25.5 hours left\n\n4. **Example UTC deadline**\n   - **Deadline:** December 29, 2026 at 19:00 WIB\n   - **Time Left:** 45.5 hours left\n\n5. **Example IST deadline**\n   - **Deadline:** December 29, 2026 at 20:00 WIB\n   - **Time Left:** 46.5 hours left"
+}
+
