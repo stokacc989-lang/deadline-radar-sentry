@@ -21,13 +21,13 @@ I kept two modes in the code on purpose: `--mode naive` is the first version, wa
 
 ## Demo
 
-<!-- PARENT: embed demo video link here. demo.mp4 (23 s) is in the repo root; GitHub release link or YouTube embed. -->
+Demo video (23 s): https://github.com/stokacc989-lang/deadline-radar-sentry/blob/main/demo.mp4
 
 The repo README has the full naive-vs-fixed table, and `naive-run.json` / `fixed-run.json` hold the raw output of the exact runs quoted below.
 
 ## Code
 
-<!-- PARENT: insert public GitHub repo URL here after push. -->
+https://github.com/stokacc989-lang/deadline-radar-sentry
 
 Run it yourself:
 
@@ -60,7 +60,7 @@ sentry_sdk.init(
 
 **3. Every tool call: a manual `gen_ai.execute_tool` span** with the tool name, JSON arguments, and an `error.type` attribute when the call fails. All spans in a run share one `gen_ai.conversation.id`, so each run appears as a single conversation under Explore, Agents, ready to diff naive against fixed.
 
-In Dashboards, AI Agents I get the model and tool views; in a trace's AI Spans view I get the exact tree: one invoke_agent root, chat spans with token counts, and execute_tool spans, red where they failed.
+In Dashboards, AI Agents I get the model and tool views; in a trace's AI Spans view I get the exact tree: one invoke_agent root, chat spans with token counts, and execute_tool spans, with error.type attributes where they failed.
 
 ## What the Traces Showed
 
@@ -98,13 +98,20 @@ Result: 55,330 to 2,800 input tokens, 5 tool errors to 0, 11.87 s to 5.95 s, ide
 
 ## Traces and Screenshots
 
-<!-- PARENT: insert Sentry screenshots here, in this order:
-1. AI Agents dashboard overview showing deadline-radar runs / both releases
-2. Naive trace AI Spans view: red execute_tool error spans + the huge chat span after fetch_page
-3. Fixed trace AI Spans view: clean tree, 2 chat + 6 tool spans
-4. Conversations view for one run
-5. Models or Tools dashboard showing token usage per release
-Caption each screenshot with what to look at. -->
+On December 28, 2026 I re-ran both modes against a live Sentry project
+(releases `deadline-radar@1.0-naive` and `deadline-radar@1.1-fixed`) so the
+traces sit in Explore, Agents as two conversations:
+`deadline-radar-naive-a173e76d` and `deadline-radar-fixed-a617b0f8`.
+The traced re-run reproduced the same story at a larger scale: naive burned
+83,106 input tokens across 4 model calls and 16 tool calls with 5 tool
+errors in 27.13 s, while fixed answered with 4,930 input tokens, 3 model
+calls, 8 tool calls, 0 errors in 9.12 s. Same answer, 16.9x fewer input
+tokens, and the naive trace shows exactly where they went: the chat span
+right after the raw-HTML `fetch_page`, plus five `execute_tool` spans carrying
+error.type=ValueError for the rejected deadline strings. One honest caveat
+from the dashboard: those failures do not render red and Issues stays 0;
+they are only visible in the span attributes, which is itself a finding
+worth knowing before you rely on the Agents view for error alerting.
 
 ## Bonus
 
@@ -113,3 +120,10 @@ All three bonus items showed up in one afternoon:
 - **Conversations:** each run is one conversation, so naive vs fixed diff cleanly turn by turn.
 - **Broken tool calls:** five in the naive run, and the dangerous part was not the errors themselves but the model's silent self-conversion between them. Error spans made an invisible workaround visible.
 - **Wasted tokens:** 52,530 of 55,330 input tokens (95%) bought nothing. One raw-HTML tool result, re-sent on the next model call, was nearly the whole bill. On a paid model that is the difference between a rounding error and a line item, and I would never have seen it from the final answer, which looked perfect.
+
+
+![Sentry Agents dashboard with both Deadline Radar conversations](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/main/agents-dashboard.png)
+
+![Naive trace AI spans: 84K tokens, chat spans ballooning after fetch_page](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/main/trace-naive.png)
+
+![Fixed trace AI spans: 5.4K tokens, clean tool calls](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/main/trace-fixed.png)
