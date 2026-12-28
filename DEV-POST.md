@@ -21,7 +21,7 @@ I kept two modes in the code on purpose: `--mode naive` is the first version, wa
 
 ## Demo
 
-Demo video (23 s): https://github.com/stokacc989-lang/deadline-radar-sentry/blob/main/demo.mp4
+Demo video (23 s): https://github.com/stokacc989-lang/deadline-radar-sentry/blob/master/demo.mp4
 
 The repo README has the full naive-vs-fixed table, and `naive-run.json` / `fixed-run.json` hold the raw output of the exact runs quoted below.
 
@@ -122,8 +122,8 @@ All three bonus items showed up in one afternoon:
 - **Wasted tokens:** 52,530 of 55,330 input tokens (95%) bought nothing. One raw-HTML tool result, re-sent on the next model call, was nearly the whole bill. On a paid model that is the difference between a rounding error and a line item, and I would never have seen it from the final answer, which looked perfect.
 
 
-![Sentry Agents dashboard with both Deadline Radar conversations](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/main/agents-dashboard.png)
+![Sentry Agents dashboard with both Deadline Radar conversations](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/master/agents-dashboard.png)
 
-![Naive trace AI spans: 84K tokens, chat spans ballooning after fetch_page](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/main/trace-naive.png)
+![Naive trace AI spans: 84K tokens, chat spans ballooning after fetch_page](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/master/trace-naive.png)
 
-![Fixed trace AI spans: 5.4K tokens, clean tool calls](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/main/trace-fixed.png)
+![Fixed trace AI spans: 5.4K tokens, clean tool calls](https://raw.githubusercontent.com/stokacc989-lang/deadline-radar-sentry/master/trace-fixed.png)
